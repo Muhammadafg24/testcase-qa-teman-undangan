@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracker Test Case QA — Web Undangan Teman Undangan</title>
+  <meta name="description" content="Tracker test case QA manual untuk web aplikasi undangan Teman Undangan: 30 kasus uji per modul (countdown, jadwal, galeri, RSVP, link generator, tema), filter, progres, dan export CSV. Proyek konsep dari brief Portolabs.">
+  <meta name="keywords" content="test case QA, manual testcase, web undangan, tracker QA, Portolabs">
+  <meta name="author" content="Muhammad Aditiya Fieri Gunawan">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tracker Test Case QA — Web Undangan Teman Undangan">
+  <meta property="og:description" content="30 kasus uji manual format spreadsheet untuk web aplikasi undangan Teman Undangan, lengkap dengan tracker progres dan export CSV.">
+  <meta property="og:locale" content="id_ID">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tracker Test Case QA — Teman Undangan",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "description": "Tracker test case QA manual untuk web aplikasi undangan Teman Undangan. Proyek konsep berdasarkan brief Portolabs, bukan proyek klien berbayar.",
+    "author": { "@type": "Person", "name": "Muhammad Aditiya Fieri Gunawan" }
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="badge">PROYEK KONSEP &mdash; bukan klien berbayar</p>
+    <h1>Tracker Test Case QA</h1>
+    <p class="subtitle">Web aplikasi undangan <strong>Teman Undangan</strong> &mdash; 30 kasus uji manual format spreadsheet, berdasarkan brief Portolabs &ldquo;Pembuatan Manual Testcase QA&rdquo; oleh Made Supardi.</p>
+  </header>
+
+  <main>
+    <section class="summary" aria-label="Ringkasan progres">
+      <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-label">Total kasus</span></div>
+      <div class="stat"><span class="stat-num" id="stat-pass">0</span><span class="stat-label">Lulus</span></div>
+      <div class="stat"><span class="stat-num" id="stat-fail">0</span><span class="stat-label">Gagal</span></div>
+      <div class="stat"><span class="stat-num" id="stat-pending">0</span><span class="stat-label">Belum dites</span></div>
+    </section>
+
+    <section class="progress" aria-label="Progres keseluruhan">
+      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p id="progress-text">0% selesai</p>
+    </section>
+
+    <section class="per-module" aria-label="Progres per modul">
+      <h2>Progres per modul</h2>
+      <div id="module-progress"></div>
+    </section>
+
+    <section class="controls" aria-label="Filter dan aksi">
+      <label>Modul
+        <select id="filter-module">
+          <option value="Semua">Semua modul</option>
+        </select>
+      </label>
+      <label>Status
+        <select id="filter-status">
+          <option value="Semua">Semua status</option>
+          <option value="Belum dites">Belum dites</option>
+          <option value="Lulus">Lulus</option>
+          <option value="Gagal">Gagal</option>
+        </select>
+      </label>
+      <input type="search" id="search" placeholder="Cari skenario atau ID..." aria-label="Cari kasus uji">
+      <button id="btn-export" type="button">Export CSV</button>
+      <button id="btn-reset" type="button">Reset status</button>
+    </section>
+
+    <section class="table-wrap">
+      <table id="cases-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Modul</th>
+            <th>Skenario</th>
+            <th>Langkah</th>
+            <th>Hasil yang diharapkan</th>
+            <th>Prioritas</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="cases-body">
+          <tr><td colspan="7">Memuat testcases.csv...</td></tr>
+        </tbody>
+      </table>
+      <p id="empty-msg" hidden>Tidak ada kasus uji yang cocok dengan filter.</p>
+    </section>
+
+    <section class="howto">
+      <h2>Cara pakai</h2>
+      <ol>
+        <li>Klik kolom <strong>Status</strong> untuk mengubahnya: Belum dites &rarr; Lulus &rarr; Gagal &rarr; Belum dites.</li>
+        <li>Status tersimpan otomatis di browser (localStorage), jadi tidak hilang saat halaman dimuat ulang.</li>
+        <li>Gunakan filter modul/status atau kolom cari untuk menemukan kasus tertentu.</li>
+        <li>Klik <strong>Export CSV</strong> untuk mengunduh status terbaru sebagai file CSV (format spreadsheet yang sama seperti <code>testcases.csv</code>).</li>
+        <li>Klik <strong>Reset status</strong> untuk mengembalikan semua status ke &ldquo;Belum dites&rdquo;.</li>
+      </ol>
+      <p class="note">Status Lulus/Gagal yang terlihat di demo ini adalah <strong>contoh</strong>, bukan hasil pengujian klien nyata. Kasus uji dibuat sendiri untuk demo web undangan Teman Undangan (countdown, jadwal akad/resepsi, galeri, RSVP/buku tamu, link generator, tema). Data contoh (nama tamu, ucapan) bukan data asli.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyek konsep berdasarkan brief Portolabs: <a href="https://portolabs.id/app/brief/pembuatan-manual-testcase-qa-web-aplikasi-teman-undangan">Pembuatan Manual Testcase QA - Web aplikasi Teman Undangan</a> oleh Made Supardi. Bukan proyek klien berbayar; tidak ada testimoni atau angka hasil nyata. Dibuat oleh Muhammad Aditiya Fieri Gunawan.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
