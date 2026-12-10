@@ -1,0 +1,31 @@
+id,modul,skenario,langkah,hasil_yang_diharapkan,prioritas,status_awal
+CD-01,Countdown,Hitung mundur berjalan,Buka halaman undangan; amati angka hari/jam/menit/detik selama 5 detik,Angka detik berkurang tiap detik dan tidak diam,Tinggi,Belum dites
+CD-02,Countdown,Tanggal acara sudah lewat,Ubah tanggal acara di data contoh ke kemarin; muat ulang halaman,Countdown menampilkan 00 hari 00 jam 00 menit 00 detik tanpa angka minus,Tinggi,Belum dites
+CD-03,Countdown,Zona waktu WIB,Periksa label zona waktu di samping countdown dan bandingkan dengan jam di perangkat,Label menampilkan WIB dan selisih waktunya sesuai jam perangkat,Sedang,Belum dites
+CD-04,Countdown,Tampilan di layar HP,Buka halaman di layar 360px; periksa kotak countdown,Semua kotak angka terlihat rapi tanpa terpotong atau bertumpuk,Tinggi,Belum dites
+JD-01,Jadwal,Tanggal & jam akad tampil,Buka bagian jadwal; baca tanggal dan jam akad,Tanggal dan jam akad tampil lengkap dan terbaca,Sedang,Belum dites
+JD-02,Jadwal,Tanggal & jam resepsi tampil,Buka bagian jadwal; baca tanggal dan jam resepsi,Tanggal dan jam resepsi tampil lengkap dan terbaca,Sedang,Belum dites
+JD-03,Jadwal,Lokasi acara tampil,Buka bagian jadwal; baca nama tempat dan alamat,"Alamat dan nama tempat tampil lengkap, tidak kosong",Sedang,Belum dites
+JD-04,Jadwal,Tombol tambah ke kalender,Klik tombol tambah ke kalender pada jadwal,File .ics terunduh atau aplikasi kalender terbuka dengan tanggal yang benar,Rendah,Belum dites
+GL-01,Galeri,Semua gambar galeri tampil,Buka bagian galeri; hitung gambar yang tampil,"Semua gambar contoh tampil, tidak ada kotak kosong",Tinggi,Belum dites
+GL-02,Galeri,Klik gambar membesar,Klik satu gambar galeri,Gambar tampil besar (lightbox) dengan tombol tutup,Tinggi,Belum dites
+GL-03,Galeri,Navigasi next/prev di lightbox,Buka lightbox; klik tombol next lalu prev,Urutan gambar berpindah maju lalu kembali ke gambar awal,Sedang,Belum dites
+GL-04,Galeri,Gambar gagal load ada fallback,Ubah satu sumber gambar ke alamat yang salah; muat ulang halaman,"Gambar yang rusak diganti placeholder/gambar pengganti, tidak ada ikon rusak",Rendah,Belum dites
+RSVP-01,RSVP,Submit nama + ucapan tersimpan,Isi nama 'Budi Contoh' dan ucapan 'Selamat!'; klik Kirim,Ucapan muncul di daftar buku tamu di bawah form,Tinggi,Belum dites
+RSVP-02,RSVP,Validasi nama kosong ditolak,Kosongkan nama; isi ucapan; klik Kirim,Form menampilkan pesan 'nama wajib diisi' dan ucapan tidak tersimpan,Tinggi,Belum dites
+RSVP-03,RSVP,Validasi ucapan kosong ditolak,Isi nama; kosongkan ucapan; klik Kirim,Form menampilkan pesan 'ucapan wajib diisi' dan ucapan tidak tersimpan,Tinggi,Belum dites
+RSVP-04,RSVP,Karakter khusus tidak merusak tampilan,Isi nama dengan tanda kurung sudut dan petik; kirim lalu lihat daftar ucapan,"Karakter tampil sebagai teks biasa, tampilan halaman tidak rusak",Sedang,Belum dites
+RSVP-05,RSVP,Ucapan tampil setelah submit,Kirim satu ucapan baru; periksa daftar buku tamu tanpa muat ulang,Ucapan baru langsung terlihat di daftar setelah submit,Sedang,Belum dites
+RSVP-06,RSVP,Data contoh jelas bukan data asli,Buka daftar buku tamu; baca nama dan ucapan yang sudah ada,"Sebelum nama contoh tertulis label 'Contoh' atau 'Data contoh', bukan nama tamu asli",Rendah,Belum dites
+LG-01,Link Generator,Link tamu unik per nama,Masukkan nama 'Andi'; buat link; ulangi dengan nama 'Sari',Dua link yang dihasilkan berbeda pada bagian nama tamu,Tinggi,Belum dites
+LG-02,Link Generator,Nama dengan spasi ter-encode benar,Masukkan nama 'Budi Santoso'; buat link; salin linknya,"Link berisi Budi%20Santoso atau Budi+Santoso, bukan spasi mentah",Tinggi,Belum dites
+LG-03,Link Generator,Link bisa disalin,Klik tombol salin pada link yang dihasilkan; tempel di kolom teks,Link tersalin lengkap ke clipboard dan bisa ditempel,Sedang,Belum dites
+LG-04,Link Generator,Buka link tampil nama tamu,Buka link hasil generator di tab baru; baca sapaan di halaman,Sapaan di halaman menampilkan nama tamu yang sama dengan yang dimasukkan,Sedang,Belum dites
+TM-01,Tema,Ganti tema adat terapkan warna/font,Pilih tema adat 'Jawa'; amati warna dan font halaman,Warna dan font halaman berubah sesuai tema Jawa,Rendah,Belum dites
+TM-02,Tema,Ganti tema general,Pilih tema general 'Sage'; amati warna dan font halaman,Warna dan font halaman berubah sesuai tema Sage,Rendah,Belum dites
+TM-03,Tema,Tema bertahan setelah refresh,Pilih satu tema; muat ulang halaman,Tema yang dipilih tetap dipakai setelah halaman dimuat ulang,Rendah,Belum dites
+TM-04,Tema,200 tema terdaftar,Buka pemilih tema; hitung jumlah tema yang tersedia,Jumlah tema yang terdaftar sebanyak 200,Rendah,Belum dites
+UM-01,Umum,Tampil benar di layar HP 360px,Buka halaman utama di layar 360px; gulir dari atas ke bawah,"Semua bagian terbaca, tidak ada konten terpotong di sisi kanan",Tinggi,Belum dites
+UM-02,Umum,Tidak ada scroll horizontal,Buka halaman di layar HP dan desktop; geser ke kanan,Periksa scroll horizontal; halaman tidak bisa digeser ke kanan,Tinggi,Belum dites
+UM-03,Umum,Loading awal di bawah 3 detik,Buka halaman dengan cache kosong; ukur waktu sampai konten tampil,Konten utama tampil kurang dari 3 detik,Sedang,Belum dites
+UM-04,Umum,Tidak ada error di console,Buka halaman; buka DevTools > Console,Console tidak menampilkan error merah,Rendah,Belum dites
