@@ -1,0 +1,183 @@
+:root {
+  --bg: #f7f5f0;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --card: #ffffff;
+  --line: #e5e7eb;
+  --accent: #0f766e;
+  --accent-soft: #ccfbf1;
+  --pass: #15803d;
+  --pass-bg: #dcfce7;
+  --fail: #b91c1c;
+  --fail-bg: #fee2e2;
+  --pending: #92400e;
+  --pending-bg: #fef3c7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.hero {
+  background: #134e4a;
+  color: #fff;
+  padding: 2.5rem 1.25rem 2rem;
+  text-align: center;
+}
+
+.hero h1 { margin: 0.5rem 0; font-size: 2rem; }
+.hero .subtitle { max-width: 640px; margin: 0 auto; opacity: 0.92; }
+
+.badge {
+  display: inline-block;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #99f6e4;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: #99f6e4;
+}
+
+main { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+section { margin-bottom: 1.5rem; }
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 0.5rem;
+  text-align: center;
+}
+
+.stat-num { display: block; font-size: 2rem; font-weight: 700; color: var(--accent); }
+.stat-label { font-size: 0.85rem; color: var(--muted); }
+
+.progress-bar {
+  height: 18px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+#progress-text { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.per-module h2, .howto h2 { font-size: 1.15rem; margin: 0 0 0.6rem; }
+
+.module-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 90px;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.module-row .bar {
+  height: 10px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.module-row .bar i { display: block; height: 100%; background: var(--accent); }
+
+.module-row .pct { text-align: right; color: var(--muted); white-space: nowrap; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.controls label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); gap: 0.25rem; }
+
+.controls select, .controls input[type="search"] {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--card);
+  min-width: 160px;
+}
+
+.controls button {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+}
+
+#btn-reset { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+
+.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 820px; }
+
+th, td { padding: 0.7rem 0.75rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+thead th { background: var(--accent-soft); position: sticky; top: 0; }
+
+.status-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.status-btn[data-status="Belum dites"] { background: var(--pending-bg); color: var(--pending); }
+.status-btn[data-status="Lulus"] { background: var(--pass-bg); color: var(--pass); }
+.status-btn[data-status="Gagal"] { background: var(--fail-bg); color: var(--fail); }
+
+.prio-tinggi { color: var(--fail); font-weight: 600; }
+.prio-sedang { color: var(--pending); }
+.prio-rendah { color: var(--muted); }
+
+#empty-msg { padding: 1rem; text-align: center; color: var(--muted); }
+
+.howto { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.5rem; }
+.note { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; }
+
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+footer a { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 1.5rem; }
+  .summary { grid-template-columns: repeat(2, 1fr); }
+  .module-row { grid-template-columns: 100px 1fr 70px; }
+  .controls select, .controls input[type="search"] { min-width: 0; flex: 1 1 140px; }
+}
