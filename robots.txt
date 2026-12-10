@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://muhammadafg24.github.io/testcase-qa-teman-undangan/sitemap.xml
