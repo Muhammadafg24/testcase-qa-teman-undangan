@@ -1,20 +1,19 @@
 # Tracker Test Case QA — Web Undangan Teman Undangan
 
-> **PROYEK KONSEP — bukan klien berbayar.** Proyek ini dibuat berdasarkan brief Portolabs
-> ["Pembuatan Manual Testcase QA - Web aplikasi Teman Undangan"](https://portolabs.id/app/brief/pembuatan-manual-testcase-qa-web-aplikasi-teman-undangan)
+Halo, gua Aditiya. Di sini gua bikin 30 test case manual buat web undangan Teman Undangan, lengkap sama dashboard buat ngetrack statusnya.
+
+> **INI PROYEK KONSEP — bukan klien yang bayar gua.** Gua bikin ini dari brief Portolabs
+> [“Pembuatan Manual Testcase QA - Web aplikasi Teman Undangan”](https://portolabs.id/app/brief/pembuatan-manual-testcase-qa-web-aplikasi-teman-undangan)
 > oleh **Made Supardi** (published 28 Apr 2026). Isi brief aslinya cuma satu baris:
-> *"Membuat test case manual yang terstruktur sesuai format spreadsheet agar mudah
-> dieksekusi, ditrack, dan dianalisis oleh QA, Dev, dan stakeholder."* — tidak ada
-> dataset, stack, atau daftar deliverable, jadi scope di sini adalah interpretasi
-> saya atas brief itu, seperti proyek konsep Portolabs sebelumnya. Teman Undangan
-> bukan klien saya, tidak ada testimoni, dan tidak ada angka hasil nyata.
+> *“Membuat test case manual yang terstruktur sesuai format spreadsheet agar mudah
+> dieksekusi, ditrack, dan dianalisis oleh QA, Dev, dan stakeholder.”* — nggak ada
+> dataset, stack, atau daftar deliverable, jadi scope di sini itu interpretasi
+> gua atas brief itu, kayak proyek konsep Portolabs gua yang lain. Teman Undangan
+> bukan klien gua, nggak ada testimoni, nggak ada angka hasil nyata.
 
-## Yang dibangun
+## Yang gua bikin
 
-Web app tracker test-case + file kasus uji format spreadsheet, untuk modul-modul
-demo web undangan (countdown, jadwal akad/resepsi, galeri, RSVP/buku tamu,
-link generator, tema) — alur yang saya kuasai dari demo web undangan yang
-sudah saya bangun sebelumnya.
+Web app tracker test-case + file kasus uji format spreadsheet, buat modul-modul demo web undangan (countdown, jadwal akad/resepsi, galeri, RSVP/buku tamu, link generator, tema) — alur yang udah gua kuasai dari demo web undangan yang pernah gua bangun.
 
 ### `testcases.csv` — 30 kasus uji format spreadsheet
 
@@ -30,17 +29,15 @@ Kolom: `id, modul, skenario, langkah, hasil_yang_diharapkan, prioritas, status_a
 | Tema | 4 | Ganti tema adat/general, tema bertahan setelah refresh, 200 tema terdaftar |
 | Umum | 4 | Layar HP 360px, tanpa scroll horizontal, loading < 3 detik, tanpa error console |
 
-Tiap kasus uji punya langkah konkret dan hasil yang diharapkan yang bisa dicek
-ya/tidak — bukan sekadar "cek apakah bagus".
+Tiap kasus uji gua bikin langkah konkret sama hasil yang diharapkan yang bisa dicek ya/tidak — bukan sekadar “cek apakah bagus”.
 
 ### `index.html` + `app.js` + `styles.css` — dashboard tracker
 
-- Muat `testcases.csv` (fetch + parser CSV sendiri, tanpa library) dan tampilkan sebagai tabel.
+- Muat `testcases.csv` (fetch + parser CSV yang gua tulis sendiri, tanpa library) terus tampilin jadi tabel.
 - Filter per modul dan per status (Semua / Belum dites / Lulus / Gagal), plus kolom cari.
-- Klik status untuk mengubahnya: Belum dites → Lulus → Gagal → Belum dites.
-  Status tersimpan di `localStorage`, ada tombol reset.
-- Hitung progres: total kasus, % lulus/gagal/belum dites, plus progres per modul.
-- Tombol **Export CSV**: unduh status terbaru sebagai CSV (format spreadsheet yang sama).
+- Klik status buat ngubahnya: Belum dites → Lulus → Gagal → Belum dites. Statusnya kesimpen di `localStorage`, ada tombol reset.
+- Ngitung progres: total kasus, % lulus/gagal/belum dites, plus progres per modul.
+- Tombol **Export CSV**: unduh status terbaru jadi CSV (format spreadsheet yang sama).
 - HTML/CSS/JS tanpa framework, responsif, SEO friendly (meta/OG/JSON-LD/robots/sitemap).
 
 ## Cara jalanin
@@ -51,28 +48,25 @@ python3 -m http.server 8000
 # lalu buka http://localhost:8000
 ```
 
-> Jangan dibuka langsung sebagai `file://` — `fetch("testcases.csv")` diblokir
-> browser kalau dibuka tanpa server, tabel akan kosong.
+> Jangan dibuka langsung sebagai `file://` — `fetch("testcases.csv")` diblokir browser kalau dibuka tanpa server, tabelnya bakal kosong.
 
-## Cara pakai tracker
+## Cara pakai trackernya
 
-1. Buka halaman, tabel terisi 30 kasus uji dari `testcases.csv`.
-2. Klik status di baris mana pun untuk menandai Lulus/Gagal.
-3. Pakai filter modul/status atau kolom cari untuk menemukan kasus tertentu.
-4. Klik **Export CSV** untuk mengunduh `testcases-status-terbaru.csv`.
+1. Buka halaman, tabel keisi 30 kasus uji dari `testcases.csv`.
+2. Klik status di baris mana pun buat nandain Lulus/Gagal.
+3. Pakai filter modul/status atau kolom cari buat nemuin kasus tertentu.
+4. Klik **Export CSV** buat ngunduh `testcases-status-terbaru.csv`.
 
-## Catatan jujur
+## Catatan jujur dari gua
 
-- Status Lulus/Gagal di demo adalah **contoh**, bukan hasil pengujian klien nyata.
-- Data contoh (nama tamu "Budi Contoh", ucapan, tanggal acara) dibuat sendiri
-  dan jelas dilabeli contoh — bukan data asli.
-- Modul yang dites adalah modul demo web undangan, bukan produk komersial.
+- Status Lulus/Gagal di demo itu **contoh**, bukan hasil pengujian klien nyata.
+- Data contoh (nama tamu “Budi Contoh”, ucapan, tanggal acara) gua bikin sendiri dan jelas gua labeli contoh — bukan data asli.
+- Modul yang gua tes itu modul demo web undangan, bukan produk komersial.
 
 ## Tes lokal
 
-Lihat `test_tracker.py` — 18 tes (struktur CSV, sebaran per modul, elemen
-wajib di `index.html`, render lokal HTTP 200, logika parser & progres).
-Jalankan: `python3 test_tracker.py`
+Lihat `test_tracker.py` — 18 tes (struktur CSV, sebaran per modul, elemen wajib di `index.html`, render lokal HTTP 200, logika parser & progres).
+Jalanin: `python3 test_tracker.py`
 
 ## File
 
